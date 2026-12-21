@@ -1,0 +1,38 @@
+<h1>One screen, 24 looks: what actually makes an interface feel designed</h1>
+<h4>I rendered the same dashboard in 24 design systems. Here is what changed, and what an agent can't decide for you.</h4>
+<figure><img alt="Cover: a grid of 24 small dashboards, each the same layout in a different design system, under the headline &quot;One screen, 24 looks.&quot;" src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/05-one-screen-24-looks.png" ></figure>
+<p>When I built Motifline I set myself a constraint: every design system would be shown on the same screen. Same markup, same data, same "Good morning, Ada". Only the tokens could change.</p>
+<p>I did it to make comparison honest. What I did not expect was how clearly it shows what "designed" means, and why AI-built apps so often lack it.</p>
+<figure><img alt="A wall of 24 versions of the Northwind dashboard, in eight families of three, from paper-toned serif to dark neon." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/all-24-systems.png" ><figcaption>All 24 systems in Motifline Library v1, one screen each.</figcaption></figure>
+<h2>What changes between them</h2>
+<p>Only five things move: colour, type, corners, weight and the dark mode. No layout. No new components. No illustrations. And yet nobody would mistake the Editorial Serif dashboard for the Neo-Brutalist one.</p>
+<p>That is the useful lesson for anyone building with an agent: you do not need a designer to redraw your screens. You need someone to make about a dozen decisions and write them down.</p>
+<h2>The eight families</h2>
+<p>Each family is a direction. Each of its three systems is a different set of decisions inside it.</p>
+<p><strong>Editorial Serif.</strong> Serif headlines and paper tones, for products people read.</p>
+<figure><img alt="Editorial Serif A, B and C: serif headings in Playfair Display, Libre Caslon Text and Fraunces on warm paper backgrounds." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-editorial-serif.png" ></figure>
+<p><strong>Calm SaaS.</strong> Quiet colour and soft corners, for tools people use all day.</p>
+<figure><img alt="Calm SaaS A, B and C: soft 8px corners, quiet brand colours, Outfit, Fira Sans and Instrument Sans headings." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-calm-saas.png" ></figure>
+<p><strong>Dev Tool.</strong> Mono accents and tight corners, for terminals and dashboards.</p>
+<p><strong>Fintech Trust.</strong> Deep colour and steady type, for money and numbers.</p>
+<figure><img alt="Fintech Trust A, B and C: deep brand colours, 6px corners, Inter Tight, Manrope and Plus Jakarta Sans headings." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-fintech-trust.png" ></figure>
+<p><strong>Warm Consumer.</strong> Rounded type and warm grounds, for everyday apps.</p>
+<figure><img alt="Warm Consumer A, B and C: warm backgrounds, Nunito, Alegreya Sans and Quicksand headings, 14px corners." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-warm-consumer.png" ></figure>
+<p><strong>Playful Creator.</strong> Loud colour and big radii, for creative tools.</p>
+<figure><img alt="Playful Creator A, B and C: loud brand colours, Bricolage Grotesque, Unbounded and Fredoka headings, 14px corners." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-playful-creator.png" ></figure>
+<p><strong>Neo-Brutalist.</strong> Hard edges and heavy weights, for products with a point of view.</p>
+<p><strong>Dark-First AI.</strong> Designed dark first, with one bright signal colour.</p>
+<figure><img alt="Dark-First AI A, B and C: near-black surfaces with one bright signal colour each: violet, cyan and amber." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-dark-first-ai.png" ></figure>
+<h2>Four things I learned from the wall</h2>
+<p><strong>Type does more than colour.</strong> Swap the heading face and the product changes category. Swap the brand colour and it changes mood. If you only make one decision, make the heading face, and make it different from the body.</p>
+<p><strong>Corners are a voice.</strong> 2px reads like a statement, 8px like a tool, 14px like an everyday app. Agents default to the kit's radius, which is why every slop app sits at the same soft middle.</p>
+<p><strong>Distinct means measurably distinct.</strong> I spaced the 24 primary colours at least ΔE 6 apart (CIEDE2000), so no two systems read as the same brand. "Pick a nice blue" produces the same blue everyone picks.</p>
+<p><strong>Dark mode is where systems prove themselves.</strong> The Dark-First AI family was designed dark first and lightened second. Every system ships a contrast report for both modes; across the library that is 624 checks, 0 fails.</p>
+<h2>Why this is the antidote to AI slop</h2>
+<p>Slop is not bad code or bad taste. It is the absence of decisions. A coding agent will execute a decision perfectly and forever, but it will not make one you did not ask for. Hand it a design system and you have made the decisions once; it carries them into every screen after.</p>
+<h2>Pick the one that looks like your product</h2>
+<p>Browse all 24 on the same screen, flip any of them into dark mode, and try Calm SaaS B on your own app for free. The full library is $9 one-time for the first 100 buyers, then $19, one licence per product.</p>
+<p><a href="https://motifline.com/systems?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_one-screen-24-looks">See all 24 systems</a> · <a href="https://motifline.com/free?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_one-screen-24-looks">Try Calm SaaS B free</a></p>
+<p>That is the end of this series. If you restyle an app with one of these, I would like to see the before and after.</p>
+<hr>
+<p><em>Sources: system names, fonts and corners from motifline.com/systems; ΔE spacing, contrast totals and pricing from motifline.com and Motifline Library v1's contrast reports, 21 Dec 2026. Colour difference by CIEDE2000.</em></p>

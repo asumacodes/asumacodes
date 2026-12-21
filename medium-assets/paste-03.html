@@ -1,0 +1,57 @@
+<h1>A prompt won't fix AI slop. A file in your repo will.</h1>
+<h4>How to give Claude Code, Cursor or Codex a design system it follows every session</h4>
+<figure><img alt="Cover: a CLAUDE.md file open in an editor, its &quot;Design system&quot; block highlighted, under the headline &quot;A prompt won't fix AI slop. A file in your repo will.&quot;" src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/03-give-your-agent-a-design-system.png" ></figure>
+<p>Here is the whole answer first. Put the design system in your repo as tokens, one CSS file your stylesheet imports. Then add a short rules block to the instruction file your agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex, Cursor and most others. The block names the tokens and rules out anything outside them, so new screens come out in your look instead of the agent's defaults.</p>
+<p>The rest of this article is how.</p>
+<h2>Why a prompt is not enough</h2>
+<p>A line like "make it look clean and modern" lasts one conversation. The agent starts every session fresh. What carries over is the code and the instruction file. If neither says which colours, fonts and corners the product uses, the agent fills the gap with the most common choices, and the app looks like every other app built that way.</p>
+<p>A design system written down as tokens is a decision the agent can read every time. It stops guessing. You stop correcting the same things in review.</p>
+<h2>What the agent needs from you</h2>
+<ul>
+<li><strong>Tokens as CSS custom properties.</strong> One file with <code>--bg</code>, <code>--fg</code>, <code>--brand</code> and the rest, so there is exactly one place a colour can come from.</li>
+<li><strong>A Tailwind mapping</strong>, if you use Tailwind, so classes like <code>bg-brand</code> and <code>font-heading</code> exist and the agent can use them.</li>
+<li><strong>Both modes.</strong> If dark mode is only a set of inverted greys, the agent invents it screen by screen. Give it the values.</li>
+<li><strong>A rules block</strong> in CLAUDE.md or AGENTS.md that says to use only those tokens.</li>
+</ul>
+<h2>Step by step</h2>
+<p><strong>1. Pick a system</strong> with a light and a dark mode and checked contrast. Calm SaaS B is free if you want to try this on your own product first.</p>
+<p><strong>2. Add the tokens.</strong> Copy the system's <code>tailwind.css</code> next to your global stylesheet and import it after Tailwind:</p>
+<pre><code class="language-css">/* app/globals.css */
+@import &quot;tailwindcss&quot;;
+@import &quot;./tailwind.css&quot;;
+</code></pre>
+<p>On a fresh <code>create-next-app</code>, replace the whole starter <code>globals.css</code> with those two lines. Its own body rule and <code>@theme</code> block come after Tailwind's layers and would override the system.</p>
+<p><strong>3. Load the fonts</strong> the system names. Each Motifline system lists them in its README, with a <code>next/font</code> snippet for Next.js.</p>
+<p><strong>4. Add the rules block</strong> to CLAUDE.md or AGENTS.md at the root of the repo. This is Calm SaaS B's, exactly as it ships in its README:</p>
+<pre><code>## Design system: Calm SaaS B
+- Tokens: `brand.tokens.json` (brand-tokens/v1) is the source of truth; `tailwind.css` / `tokens.css` are generated from it. Don't edit the generated files and don't add colours, fonts or radii that aren't in the tokens.
+- Colours: only the CSS properties (`--bg`, `--bg-2`, `--surface`, `--fg`, `--fg-2`, `--fg-3`, `--line`, `--brand`, `--on-brand`, `--brand-strong`, `--on-strong`, `--brand-tint`, `--success`, `--warning`, `--error` …) or their Tailwind classes. No hex values in components.
+- Text on `--brand` uses `--on-brand`; text on `--brand-strong` uses `--on-strong`. Body text is `--fg`/`--fg-2`/`--fg-3` on `--bg`/`--bg-2`/`--surface`.
+- Modes: light by default; dark with `data-theme=&quot;dark&quot;` on `&lt;html&gt;`. Every screen must work in both.
+- Type: headings `font-heading` (Fira Sans), body `font-body` (Source Sans 3), code `font-mono` (Fira Code), from Google Fonts.
+</code></pre>
+<figure><img alt="An editor showing a repo tree with a dark-first-ai-a folder and CLAUDE.md open, its &quot;Design system: Dark-First AI A&quot; block highlighted." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/agent-block.png" ><figcaption>The block lives next to the rest of your project notes. The agent reads it before it writes a line.</figcaption></figure>
+<p><strong>5. Restyle what exists.</strong> Ask:</p>
+<blockquote>
+<p>Restyle the dashboard with the design system in CLAUDE.md. Replace every hard-coded colour, font and radius with the system's tokens, and check light and dark.</p>
+</blockquote>
+<p><strong>6. Check the result.</strong> Search the components for hex values:</p>
+<pre><code>grep -rnE &quot;#[0-9a-fA-F]{3,8}&quot; src
+</code></pre>
+<p>Anything outside the tokens file is a colour the system does not know about. Then switch <code>data-theme</code> and look at every screen in both modes.</p>
+<h2>Which file does my agent read?</h2>
+<ul>
+<li><strong>Claude Code</strong> reads CLAUDE.md. It can pull in another file with an <code>@path</code> line, so <code>@AGENTS.md</code> keeps one copy of the rules for every agent.</li>
+<li><strong>Codex</strong> reads AGENTS.md.</li>
+<li><strong>Cursor</strong> reads AGENTS.md at the repo root, and its own rules in <code>.cursor/rules</code>.</li>
+<li><strong>Other agents and IDEs</strong> increasingly read AGENTS.md too; check your tool's docs.</li>
+</ul>
+<p>One AGENTS.md with the design system block, and a CLAUDE.md that only says <code>@AGENTS.md</code>, covers all of them.</p>
+<h2>What changes after</h2>
+<p>The first restyle is the visible part. The part that matters is every screen after it. A new settings page, a new empty state, a new modal: the agent reads the block, reaches for <code>bg-surface</code> and <code>text-fg-2</code> instead of inventing greys, and the slop does not creep back.</p>
+<figure><img alt="The Northwind dashboard in Calm SaaS B, light and dark side by side." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/free-light-dark.png" ><figcaption>What the restyle in step 5 produces with Calm SaaS B, in both modes.</figcaption></figure>
+<h2>Where the systems come from</h2>
+<p>Each of the 24 systems in Motifline Library v1 is a folder with tokens, CSS, a Tailwind v4 theme, a contrast report and a README that ends with this block. Calm SaaS B is free under the MIT licence; the full library is $9 one-time for the first 100 buyers, then $19.</p>
+<p><a href="https://motifline.com/free?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_give-your-agent-a-design-system">Get Calm SaaS B free</a> · <a href="https://motifline.com/guides/give-your-ai-agent-a-design-system?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_give-your-agent-a-design-system">Read the guide on motifline.com</a></p>
+<hr>
+<p><em>Sources: agents.md (the open format for agent instructions); Claude Code docs, "Manage Claude's memory" (CLAUDE.md and imports); Cursor docs, "Rules". Pricing from motifline.com, 21 Dec 2026.</em></p>

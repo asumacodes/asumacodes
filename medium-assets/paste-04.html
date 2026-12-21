@@ -1,0 +1,77 @@
+<h1>Your agent keeps forgetting dark mode. Here's the Tailwind v4 setup that makes it impossible.</h1>
+<h4>Design tokens to Tailwind v4: one CSS file, light and dark, no <code>dark:</code> classes</h4>
+<figure><img alt="Cover: a light and a dark dashboard split diagonally, with a CSS snippet &quot;@theme inline&quot; overlaid, under the headline &quot;Your agent keeps forgetting dark mode.&quot;" src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/04-tokens-to-tailwind-v4.png" ></figure>
+<p>The most reliable sign of an AI-built interface is a broken dark mode. Not missing; broken. A card with no dark background. A border that vanishes. Text that sat on white and now sits on near-black at the same grey.</p>
+<p>It happens because of how most dark modes are written: every class needs a <code>dark:</code> twin, and an agent writing hundreds of classes will forget some. You will forget some too. So remove the twin.</p>
+<p>In Tailwind v4 the theme lives in CSS, not in <code>tailwind.config.js</code>. Write your tokens as CSS custom properties, give them a second set of values for dark mode under a <code>data-theme</code> attribute, and map them into an <code>@theme inline</code> block. Tailwind then generates classes like <code>bg-brand</code> and <code>text-fg</code> that follow the mode on their own.</p>
+<h2>1. Tokens as custom properties, per mode</h2>
+<p>Each colour is a role (background, text, line, brand), not a shade. The light values sit on <code>:root</code>, the dark ones under <code>[data-theme="dark"]</code>. These are Calm SaaS B's values, cut to nine roles; the real file has more.</p>
+<pre><code class="language-css">/* calm-saas-b/tokens.css (excerpt) */
+:root:not([data-theme]),
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --bg-2: #F6F8F8;
+  --surface: #FFFFFF;
+  --fg: #17262A;
+  --fg-2: #43575A;
+  --line: #758689;
+  --line-3: #E3E9E9;
+  --brand: #0E7470;
+  --on-brand: #FFFFFF;
+}
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+  --bg: #111A1C;
+  --bg-2: #172225;
+  --surface: #1C282B;
+  --fg: #E6EEEE;
+  --fg-2: #B4C2C3;
+  --line: #66777A;
+  --line-3: #263437;
+  --brand: #3FB8AE;
+  --on-brand: #0B1F1E;
+}
+</code></pre>
+<p>Notice the brand colour is not the same teal in both modes. In dark mode it gets lighter and the text on it gets dark. Inverting would never produce that; deciding does.</p>
+<h2>2. Map them with <code>@theme inline</code></h2>
+<p>Every <code>--color-*</code> variable in an <code>@theme</code> block becomes a set of utilities: <code>--color-brand</code> gives <code>bg-brand</code>, <code>text-brand</code>, <code>border-brand</code> and the rest. Fonts work the same way with <code>--font-*</code>.</p>
+<pre><code class="language-css">/* calm-saas-b/tailwind.css (excerpt) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-line: var(--line);
+  --color-line-3: var(--line-3);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-heading: var(--ff-heading);
+  --font-body: var(--ff-body);
+  --font-mono: var(--ff-mono);
+}
+</code></pre>
+<p>Use <code>inline</code> when the theme points at other variables, as here. Without it, the utility reads Tailwind's own variable, which took its value where the theme was defined. With it, the utility uses <code>var(--bg)</code> directly, so whatever <code>--bg</code> is where the class is used wins, and the mode switch reaches it.</p>
+<h2>3. Dark mode without <code>dark:</code> classes</h2>
+<p>Because the values swap under <code>data-theme</code>, one class works in both modes. <code>bg-surface</code> is light in light mode and dark in dark mode. Switch with <code>&lt;html data-theme="dark"&gt;</code>. Nothing in your components changes, and your agent cannot forget the <code>dark:</code> half of a class, because there is no <code>dark:</code> half.</p>
+<figure><img alt="The Northwind dashboard in Dark-First AI A, shown in light and dark from the same markup." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/light-and-dark.png" ><figcaption>One set of classes, two modes. Only the custom properties change.</figcaption></figure>
+<p>If you still want the <code>dark:</code> variant for a one-off, point it at the same attribute:</p>
+<pre><code class="language-css">@custom-variant dark (&amp;:where([data-theme=dark], [data-theme=dark] *));
+</code></pre>
+<h2>4. Wire it into the app</h2>
+<pre><code class="language-css">/* app/globals.css */
+@import &quot;tailwindcss&quot;;
+@import &quot;./tailwind.css&quot;;
+</code></pre>
+<p>Then <code>&lt;body class="bg-bg text-fg font-body"&gt;</code> and <code>&lt;button class="bg-brand text-on-brand"&gt;</code>.</p>
+<p>On a fresh <code>create-next-app</code>, replace the whole starter <code>globals.css</code> with those two lines. Its own body rule and <code>@theme</code> block come after Tailwind's layers and override the system's colours and fonts. This one catches people (and agents) often.</p>
+<h2>Still on Tailwind v3?</h2>
+<p>Keep the same CSS file and point the config at the properties: <code>colors: { bg: "var(--bg)", fg: "var(--fg)", brand: "var(--brand)" }</code> under <code>theme.extend</code>, and <code>darkMode: ["selector", '[data-theme="dark"]']</code> if you use <code>dark:</code>.</p>
+<h2>Why this matters for AI slop</h2>
+<p>The agent is not careless; it is busy. Every rule you can turn from "remember to" into "cannot happen" is a rule that survives the next hundred screens. Colour by role plus one file per mode turns dark mode from a checklist item into a property of the codebase.</p>
+<h2>Skip the typing</h2>
+<p>Every system in Motifline Library v1 ships this as one <code>tailwind.css</code>, generated from its <code>brand.tokens.json</code>, with both modes contrast checked. Calm SaaS B is free, and yesterday's article shows how to make your agent use it.</p>
+<p><a href="https://motifline.com/free?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_tokens-to-tailwind">Get Calm SaaS B free</a> · <a href="https://motifline.com/guides/design-tokens-to-tailwind?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_tokens-to-tailwind">Read the guide on motifline.com</a></p>
+<hr>
+<p><em>Sources: Tailwind CSS docs, "Theme variables" (@theme and inline) and "Dark mode" (@custom-variant), tailwindcss.com/docs.</em></p>

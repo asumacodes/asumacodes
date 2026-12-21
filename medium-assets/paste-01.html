@@ -1,0 +1,50 @@
+<h1>AI slop has a look. Your app is probably wearing it.</h1>
+<h4>Why apps built with coding agents all come out the same, and the one file that changes it</h4>
+<figure><img alt="Cover: two identical dashboards side by side, one in default indigo and system fonts, one in Calm SaaS B's teal and Fira Sans, under the headline &quot;AI slop has a look.&quot;" src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/01-ai-slop-has-a-look.png" ></figure>
+<p>You can spot it from across the room now. One sans-serif for everything. An indigo or violet accent. Rounded white cards with thin grey borders. Light mode only, or a dark mode that is the light screen with the greys flipped.</p>
+<p>Nobody chose any of it. That is the problem.</p>
+<p>I build with coding agents every day, and the code they write has become genuinely good. The interfaces have not. Ask Claude Code, Cursor or Codex for a dashboard and you get a dashboard that works and looks like every other dashboard. We have a word for writing that comes out like that: slop. Interfaces have it too, and it is easier to see than it is in prose.</p>
+<p>This is my view from building with agents, not a measured study. But I think the cause is simple, and so is the fix.</p>
+<h2>The same screen, twice</h2>
+<p>Here is the same markup rendered two ways. On the left, what an agent ships when nobody asks for anything: system fonts and a plain indigo. On the right, the same markup in one of the Motifline design systems, Calm SaaS B. Nothing changed but the tokens.</p>
+<figure><img alt="Two copies of the same Northwind dashboard. Left, labelled &quot;Default agent output&quot;: system font, indigo dot, grey borders. Right, labelled &quot;Calm SaaS B&quot;: Fira Sans headings, teal brand colour, softer greys." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/why-compare.png" ><figcaption>Same HTML, same components. Only the design tokens differ. From <a href="https://motifline.com/guides/why-ai-built-apps-look-the-same?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_ai-slop-has-a-look">motifline.com/guides</a>.</figcaption></figure>
+<p>The left one is not ugly. It is just nobody's. And once a product looks like nobody's, every other thing it says has to work harder.</p>
+<h2>Where the sameness comes from</h2>
+<p><strong>Defaults on defaults.</strong> Component kits ship a default theme. Starters ship a default stylesheet. An agent with no brief keeps both, and adds its own preferences on top.</p>
+<p><strong>Safe picks.</strong> Ask a model for "modern" and it picks what it has seen most. That is the middle of the web, not your product. Each choice is reasonable on its own; together they are the average of everything.</p>
+<p><strong>No memory.</strong> Every session starts fresh. A colour you fixed by hand last week is not a rule the agent knows today. So it drifts back to the default, screen by screen.</p>
+<p><strong>One mode.</strong> Dark mode, when it exists, is usually an afterthought: the light screen inverted. That is where contrast breaks and where the slop shows most.</p>
+<p>None of these is the agent being bad at its job. It is the agent doing exactly what it was asked, with nothing to go on.</p>
+<h2>A prompt is not a design decision</h2>
+<p>The usual fix is a better prompt. "Make it clean. Use a nice serif. Not too much purple." It works for one conversation. Then the session ends, and what carries over to the next one is the code and the instruction file. If neither says which colours, fonts and corners the product uses, the agent fills the gap again.</p>
+<p>What does carry over is a file in the repo. A design system written down as tokens is a decision the agent can read every single session. It stops guessing, and you stop correcting the same three things in every review.</p>
+<h2>What makes a look your own</h2>
+<p>Not a logo. A look is a handful of decisions made together and kept everywhere:</p>
+<ol>
+<li><strong>A heading face that is not the body face.</strong> It carries more personality than any colour.</li>
+<li><strong>Colour by role, not by shade.</strong> A brand colour, the colour that sits on it, tints, text and line colours, each with a job.</li>
+<li><strong>Corners and weight.</strong> Square and heavy reads very differently from soft and light.</li>
+<li><strong>Both modes designed</strong>, with contrast checked in each.</li>
+</ol>
+<p>Three examples from the library, same screen each time:</p>
+<ul>
+<li>Editorial Serif A: Playfair Display over Source Serif 4, 4px corners.</li>
+<li>Dev Tool A: JetBrains Mono over IBM Plex Sans, 4px corners.</li>
+<li>Neo-Brutalist A: Bricolage Grotesque over Public Sans, 2px corners.</li>
+</ul>
+<figure><img alt="Three Neo-Brutalist variations of the Northwind dashboard, with green, red and blue brand colours, heavy grotesque headings and hard 2px corners." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-neo-brutalist.png" ><figcaption>Neo-Brutalist A, B and C. Hard edges and heavy weights, for products with a point of view.</figcaption></figure>
+<p>Same product, same data, three different companies. That is what an agent cannot invent for you, because it is a decision, not a skill.</p>
+<h2>The fix, in four steps</h2>
+<ol>
+<li><strong>Pick a system</strong> instead of designing one from a blank page.</li>
+<li><strong>Put it in the repo as tokens:</strong> one CSS file with a Tailwind theme.</li>
+<li><strong>Tell the agent</strong> in CLAUDE.md or AGENTS.md to use only those tokens.</li>
+<li><strong>Restyle once,</strong> then let every new screen inherit it.</li>
+</ol>
+<p>Over the next four days I will walk through each of those: how to spot slop in an interface you already have, how to hand an agent a design system, how to wire tokens into Tailwind v4 so dark mode stops breaking, and what actually makes 24 versions of one screen look like 24 products.</p>
+<h2>Try it on your own app today</h2>
+<p>I made Motifline because my coding agent could build the app, but it couldn't make it look like mine. It is 24 ready design systems, each in light and dark, as design tokens, CSS and a Tailwind v4 theme, with a block to paste into your agent's instruction file.</p>
+<p>One of them, Calm SaaS B, is free under the MIT licence. Download it, hand it to your agent, and ask for a restyle. If your app stops looking like everyone else's, the other 23 are at <a href="https://motifline.com/?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_ai-slop-has-a-look">motifline.com</a>.</p>
+<p><a href="https://motifline.com/free?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_ai-slop-has-a-look">Get Calm SaaS B free</a></p>
+<hr>
+<p><em>Asuma builds developer tools at SprintZero Studios in Chandigarh. Motifline is one of them.</em></p>

@@ -1,0 +1,45 @@
+<h1>Seven tells of an AI-slop interface, and how to fix each one</h1>
+<h4>A ten-minute audit for any app your coding agent built</h4>
+<figure><img alt="Cover: a dashboard screenshot annotated with seven numbered markers, under the headline &quot;Seven tells of an AI-slop interface.&quot;" src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/02-seven-tells.png" ></figure>
+<p>Yesterday I argued that AI slop has a look. Today, the practical part: how to find it in an app you already have, and what to do about each tell.</p>
+<p>Open your app next to this article. Every check below takes a minute or less, and most need nothing but your browser and a terminal. This is my list from reviewing my own agent-built screens, not a formal standard.</p>
+<h2>1. One typeface for everything</h2>
+<p><strong>The tell:</strong> headings, body, buttons and numbers are all the same sans-serif, usually whatever the starter shipped.</p>
+<p><strong>The check:</strong> open dev tools and look at the computed <code>font-family</code> on an <code>h1</code> and on a <code>p</code>. If they match, this is you.</p>
+<p><strong>The fix:</strong> pick a heading face that is not the body face. It carries more of the personality than any colour does. Then name both in your tokens (<code>--ff-heading</code>, <code>--ff-body</code>) so the agent uses them by name.</p>
+<h2>2. The default accent</h2>
+<p><strong>The tell:</strong> the primary button is the indigo or violet that came with the component kit.</p>
+<p><strong>The check:</strong> search your components for the hex value of your primary colour. If you cannot say where that colour came from, the kit chose it.</p>
+<p><strong>The fix:</strong> choose a brand colour on purpose, and give it a partner: the colour that sits on it. In the Motifline systems these are <code>--brand</code> and <code>--on-brand</code>, and the pair is contrast checked in both modes.</p>
+<h2>3. Hex values scattered through components</h2>
+<p><strong>The tell:</strong> colours live inside components instead of one file. This is the tell that keeps the others alive, because every new screen invents its own.</p>
+<p><strong>The check:</strong></p>
+<pre><code>grep -rnE &quot;#[0-9a-fA-F]{3,8}&quot; src
+</code></pre>
+<p>Anything outside your tokens file is a colour your system does not know about.</p>
+<p><strong>The fix:</strong> move every colour into custom properties by role (<code>--bg</code>, <code>--surface</code>, <code>--fg</code>, <code>--line</code>, <code>--brand</code>) and tell your agent, in writing, that components use only those.</p>
+<h2>4. Same card, same border, same radius, everywhere</h2>
+<p><strong>The tell:</strong> every container is a white rounded rectangle with a 1px grey border. Corners are whatever the kit's default radius was.</p>
+<p><strong>The check:</strong> squint at the page. If you cannot tell the important card from the unimportant one, the surfaces have no hierarchy.</p>
+<p><strong>The fix:</strong> decide corners and weight once. Square and heavy reads very differently from soft and light. Neo-Brutalist systems use 2px corners; Calm SaaS uses 8px. Neither is right; both are decisions.</p>
+<figure><img alt="Three Dev Tool variations of the Northwind dashboard, with mono or grotesque headings, tight 4px corners and green, orange and magenta brand colours." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/family-dev-tool.png" ><figcaption>Dev Tool A, B and C. Mono accents and tight corners. Same screen as every other image in this series.</figcaption></figure>
+<h2>5. Dark mode is the light screen, inverted</h2>
+<p><strong>The tell:</strong> dark mode exists, but greys look muddy, the brand colour glows, and secondary text disappears.</p>
+<p><strong>The check:</strong> switch modes and read every line of secondary text. If any of it is hard to read, it probably fails contrast.</p>
+<p><strong>The fix:</strong> give dark mode its own values, not inverted ones. The brand colour usually needs to get lighter in dark mode, and the text on it darker.</p>
+<figure><img alt="The Northwind dashboard in Calm SaaS B, light on the left and dark on the right, each with its own brand teal and surface colours." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/free-light-dark.png" ><figcaption>Calm SaaS B in light and dark. The teal is a different value in each mode, on purpose.</figcaption></figure>
+<h2>6. Nobody checked contrast</h2>
+<p><strong>The tell:</strong> pale grey text on white, or white text on a mid-tone brand colour.</p>
+<p><strong>The check:</strong> run any contrast checker on body text, secondary text, borders and text on the brand colour, in both modes. Text should hold 4.5:1; borders and large brand elements 3:1 (WCAG 2.2).</p>
+<p><strong>The fix:</strong> write the check down so it survives the next session. Every Motifline system ships a <code>contrast.md</code> with each pair, its ratio and its minimum, in both modes.</p>
+<figure><img alt="A contrast report for Dark-First AI A: 26 of 26 pairs pass in light and dark, with ratios such as fg on bg 17.75:1 and on-brand on brand 5.70:1." src="https://raw.githubusercontent.com/asumacodes/asumacodes/claude/project-thread-dnfjfa/medium-assets/contrast-report.png" ><figcaption>One system's contrast report. Across the library that is 624 checks with 0 fails.</figcaption></figure>
+<h2>7. The agent was never told any of this</h2>
+<p><strong>The tell:</strong> your instruction file (CLAUDE.md, AGENTS.md, <code>.cursor/rules</code>) says nothing about design.</p>
+<p><strong>The check:</strong> open it. Search for "colour", "font" or "token".</p>
+<p><strong>The fix:</strong> this is the one that fixes the other six. Add a short block that names the tokens and rules out anything outside them. Tomorrow's article is entirely about that block.</p>
+<h2>Scoring yourself</h2>
+<p>If you found three or more, your app is wearing the default look. That is not a failure; it is what happens when nobody makes the decisions. The quickest way out is to adopt a design system someone has already made those decisions in, then restyle once.</p>
+<p>That is why I built Motifline: 24 design systems in light and dark, as tokens, CSS and a Tailwind v4 theme, each with a contrast report and an agent block. Calm SaaS B is free to try on your own product.</p>
+<p><a href="https://motifline.com/free?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_seven-tells">Try Calm SaaS B free</a> · <a href="https://motifline.com/systems?utm_source=medium&amp;utm_medium=blog&amp;utm_campaign=blog_seven-tells">See all 24 systems</a></p>
+<hr>
+<p><em>Sources: WCAG 2.2, Success Criteria 1.4.3 (Contrast, Minimum) and 1.4.11 (Non-text Contrast), w3.org/TR/WCAG22. Contrast figures from Motifline Library v1's contrast reports.</em></p>
