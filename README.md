@@ -4,9 +4,10 @@ I'm building SprintZero Studio — a one-person AI-powered dev studio
 that ships startup-grade MVPs in 72 hours.
 
 Currently building in public:
-- 🎙️ **Listener** — Voice note → structured PRD with market research
-- 🔁 **The Bridge** — n8n orchestration pipeline (voice → deployed product)
-- 🎨 **VibeGraph** — Identity-as-a-Service (PRD → full brand system)
+- 🎙️ **[Murmur](https://www.trymurmur.studio)**: AI PRD generator for coding agents. Say or type an idea and get competitor research, a PRD, a tech design and a story-by-story roadmap.
+- 🎨 **[Motifline](https://motifline.com)**: 24 design systems for Tailwind, CSS and design tokens, light and dark, ready for AI coding agents.
+
+Free templates: [PRD](https://github.com/SprintZero-Studios/prd-template) · [Technical design doc](https://github.com/SprintZero-Studios/tech-design-doc-template) · [Jira CSV import](https://github.com/SprintZero-Studios/jira-csv-import-template)
 
 ### 🛠 Stack
 Next.js · Supabase · Tailwind · Claude API · Whisper · Ollama · n8n · Vercel · Playwright
